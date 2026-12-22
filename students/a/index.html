@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>학생A의 한 학기 돌아보기 · 생성형 인공지능 프로젝트</title>
+<style>
+:root{--bg:#f6f4ef;--paper:#fffdf8;--ink:#1d2430;--mute:#5d6676;--line:#dcd6c8;--accent:#0f5f5a;--accent-soft:#e3efec;
+--ta:#0f5f5a;--tb:#b4541a;--tc:#3d55a8;--td:#8a3d78}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 72px}
+header .kicker{font-size:.8rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.25;margin:.35em 0 .2em;letter-spacing:-.02em;text-wrap:balance}
+.by{color:var(--mute);font-size:.95rem}
+.hero{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin:28px 0 14px}
+.hero .box{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.hero .box.after{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero .lab{font-size:.75rem;letter-spacing:.1em;font-weight:700;opacity:.75;display:block;margin-bottom:4px}
+.hero .arrow{align-self:center;font-size:1.6rem;color:var(--accent)}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0}
+blockquote p{margin:0;font-size:1.08rem;font-weight:600}
+blockquote cite{display:block;font-style:normal;color:var(--mute);font-size:.85rem;margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.links a{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem}
+.links a:focus-visible,.links a:hover{outline:3px solid var(--accent);outline-offset:2px}
+h2{font-size:1.15rem;margin:34px 0 10px;letter-spacing:-.01em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:0;margin:0 0 8px;list-style:none;font-size:.88rem}
+.legend li{display:flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.t-a{--t:var(--ta)}.t-b{--t:var(--tb)}.t-c{--t:var(--tc)}.t-d{--t:var(--td)}
+.dot{background:var(--t)}
+.note{color:var(--mute);font-size:.88rem;margin:0 0 6px}
+.phase{margin-top:26px}
+.phase h3{margin:0;font-size:1rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.phase h3 b{background:var(--ink);color:#fff;border-radius:6px;padding:2px 10px;font-size:.92rem}
+.phase h3 span{color:var(--mute);font-weight:500;font-size:.88rem}
+ol.tl{list-style:none;margin:12px 0 0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+ol.tl>li{position:relative;margin:0 0 14px;padding:14px 16px 12px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px;border-left:5px solid var(--t)}
+ol.tl>li::before{content:"";position:absolute;left:-31px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--t);border:2px solid var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-bottom:4px}
+.date{font-variant-numeric:tabular-nums;font-weight:700;color:var(--t)}
+.act{font-weight:700}
+.tag{font-size:.75rem;color:var(--t);border:1px solid var(--t);border-radius:999px;padding:0 8px}
+.turn{font-size:.75rem;background:var(--ink);color:#fff;border-radius:999px;padding:1px 9px;font-weight:700}
+ol.tl p{margin:4px 0}
+.hl{padding-top:8px;border-top:1px dashed var(--line);margin-top:10px}
+.hl .hd{font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--t);margin-bottom:4px}
+.hl ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hl li{display:grid;grid-template-columns:6.2em 1fr;gap:10px;align-items:start;margin:0;padding:0;background:none;border:0;border-radius:0}
+ol.tl .hl li::before{content:none}
+.k{font-size:.76rem;font-weight:700;text-align:center;border-radius:6px;padding:2px 0;white-space:nowrap;margin-top:1px}
+.k-c{background:var(--t);color:var(--paper)}
+.k-g{background:var(--ink);color:var(--paper)}
+.k-n{border:1.5px solid var(--t);color:var(--t)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;padding:0;margin:6px 0 0;font-size:.86rem;color:var(--mute)}
+.keys li{display:flex;gap:8px;align-items:center}
+.keys .k{padding:2px 8px;--t:var(--accent)}
+.strand{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;padding:0;margin:10px 0 8px;counter-reset:s}
+.strand li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;counter-increment:s}
+.strand li::before{content:"수행평가 " counter(s);display:block;font-size:.75rem;font-weight:700;color:var(--accent);letter-spacing:.06em;margin-bottom:2px}
+.sum{font-weight:700}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:.82rem}
+@media (max-width:480px){.hl li{grid-template-columns:1fr;gap:3px}.k{justify-self:start;padding:2px 8px}}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .arrow{transform:rotate(90deg);justify-self:center}.strand{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){:root{--bg:#14181f;--paper:#1c222c;--ink:#eef0f3;--mute:#a3acba;--line:#333c4a;--accent:#59c2b8;--accent-soft:#1d2f31;--ta:#59c2b8;--tb:#f0a070;--tc:#9db0f5;--td:#dda0d0}
+.hero .box.after{color:#10201f}.links a,.phase h3 b,.turn{background:#eef0f3;color:#14181f}}
+@media print{:root{--bg:#fff;--paper:#fff}.wrap{padding:0;max-width:none}.links{display:none}ol.tl>li,.strand li,.hero .box{break-inside:avoid}body{font-size:10.5pt}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">RECAP · 생성형 인공지능 프로젝트</div>
+<h1>집에 있는 재료로 저녁 메뉴를 추천하는 챗봇</h1>
+<div class="by">학생A · 2026학년도 2학기 · 한 학기 하이라이트</div>
+</header>
+<section class="hero" aria-label="학기 초와 학기 말">
+<div class="box"><span class="lab">학기 초</span>자료를 그대로 믿지 않고 실제 값으로 따져 읽던 출발점</div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="box after"><span class="lab">학기 말</span>위험을 막는 장치까지 설계해 실제로 동작하는 챗봇을 완성</div>
+</section>
+<blockquote><p>“챗봇을 만들어 사용해보니 어렵지 않고”</p><cite>11월 9일 «오늘의 발견»에 직접 쓴 말</cite></blockquote>
+<nav class="links" aria-label="함께 보기"><a href="poster.pdf">발표 포스터 보기</a><a href="../../index.html#p-a">수업 소개로 돌아가기</a></nav>
+<h2>변화 줄기</h2>
+<p class="note">같은 색의 기록을 위에서 아래로 따라가면 한 가지 변화가 어떻게 이어졌는지 보입니다.</p>
+<ul class="legend"><li class="t-a"><span class="dot"></span>자료 따져 읽기</li><li class="t-b"><span class="dot"></span>안전 설계</li><li class="t-c"><span class="dot"></span>생활 정보 도구</li><li class="t-d"><span class="dot"></span>태도 변화</li></ul>
+<h2>시간 순 기록</h2>
+<p class="note">활동마다 한 일을 적고, 그 아래 «하이라이트»에 세 가지를 표시했습니다.</p>
+<ul class="keys"><li><span class="k k-c">변화점</span>생각이나 방법이 달라진 곳</li><li><span class="k k-g">성장 모먼트</span>앞에서 배운 것이 한 단계 나아간 곳</li><li><span class="k k-n">눈여겨볼 점</span>기억해 둘 만한 발견이나 시도</li></ul>
+<section class="phase">
+<h3><b>이해하기</b><span>9월 · 데이터와 AI의 원리</span></h3>
+<ol class="tl">
+<li class="t-a">
+<div class="meta"><span class="date">9/4</span><span class="act">데이터로 만드는 AI</span><span class="tag">자료 따져 읽기</span></div>
+<p>열 이름 «피해운전자»를 실제 연령 값과 대조해 «피해 보행자»로 읽음.</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-n">눈여겨볼 점</span><span>출발점. 자료를 그대로 믿지 않고 실제 값으로 확인하는 습관이 처음 보임.</span></li></ul></div>
+</li>
+<li class="t-b">
+<div class="meta"><span class="date">9/11</span><span class="act">데이터 편향 검증 실험</span><span class="tag">안전 설계</span></div>
+<p>편향의 책임을 사회의 편견, 데이터 수집가와 설계자, 결과의 부정, 부적절한 사용 네 갈래로 나눔.</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-n">눈여겨볼 점</span><span>책임을 한 사람에게 몰지 않고 여러 주체로 나눠 봄.</span></li></ul></div>
+</li>
+<li class="t-b">
+<div class="meta"><span class="date">9/14~18</span><span class="act">수행평가 ① 학급 AI 사용 규칙</span><span class="tag">안전 설계</span></div>
+<p>AI 없이 작성. 규칙마다 교재·판례·기사 근거를 연결하고, 세 문제 상황의 책임을 기업·사회·개인으로 나눔.</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-g">성장 모먼트</span><span>9/11의 «책임 나누기»를 규칙 설계에 적용.</span></li><li><span class="k k-n">눈여겨볼 점</span><span>기준이 모호하면 지키기 어렵다는 점을 스스로 짚음.</span></li></ul></div>
+</li>
+<li class="t-d">
+<div class="meta"><span class="date">9/21</span><span class="act">AI가 대체할 과업</span><span class="tag">태도 변화</span><span class="turn">전환점</span></div>
+<p>친구의 «진행 상황 발표» 과업을 처음에는 «AI가 주도해도 되지 않을까?»로 봄.</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-c">변화점</span><span>친구의 이유를 읽고 «자료를 쓰는 과정에 사람이 개입해야 하므로 최소한 협업»으로 생각을 바꿈.</span></li></ul></div>
+</li>
+</ol>
+</section>
+<section class="phase">
+<h3><b>잘 사용하기</b><span>10월 · 프롬프트 엔지니어링</span></h3>
+<ol class="tl">
+<li class="t-c">
+<div class="meta"><span class="date">10/16</span><span class="act">프롬프트의 4요소</span><span class="tag">생활 정보 도구</span></div>
+<p>학교 공지가 반 게시판과 단체방에 흩어져 찾기 어렵다는 불편을 찾음.</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-n">눈여겨볼 점</span><span>이후 만든 도구들의 주제(생활 속 정보를 모아 전하기)가 여기서 시작.</span></li></ul></div>
+</li>
+<li class="t-a">
+<div class="meta"><span class="date">10/19~23</span><span class="act">수행평가 ② 프롬프트 설계 · 스타일 변주 갤러리</span><span class="tag">자료 따져 읽기</span></div>
+<p>축제 진행 공지 책자를 v1에서 v3로 개선. 사진풍 그림에서 «물웅덩이는 있지만 비는 안 온다»를 찾아 [X] 판정.</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-g">성장 모먼트</span><span>9월의 «따져 읽기»가 AI가 만든 결과를 검증하는 데까지 넓어짐.</span></li><li><span class="k k-n">눈여겨볼 점</span><span>통과로 본 버전에서도 남은 결함을 찾아 고침.</span></li></ul></div>
+</li>
+</ol>
+</section>
+<section class="phase">
+<h3><b>만들기</b><span>10월 말~11월 · 나만의 AI 도구</span></h3>
+<ol class="tl">
+<li class="t-b">
+<div class="meta"><span class="date">10/26</span><span class="act">챗봇 설계도 짜기</span><span class="tag">안전 설계</span></div>
+<p>학교생활 안내 챗봇 설계. 개인정보를 묻는 질문은 거절하도록 대화를 짬.</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-c">변화점</span><span>10/16에 찾은 불편이 실제 챗봇 설계로 이어짐.</span></li><li><span class="k k-n">눈여겨볼 점</span><span>안전을 처음부터 대화 설계에 넣기 시작.</span></li></ul></div>
+</li>
+<li class="t-a">
+<div class="meta"><span class="date">11/2</span><span class="act">챗봇 구현과 학습량 비교</span><span class="tag">자료 따져 읽기</span></div>
+<p>교통사고 통계 챗봇. «자료의 지역 수가 실제보다 적다»는 근거로 100건의 한계를 미리 예측하고 100건·1,000건·전체를 비교. «인과로 단정하지 않기» 규칙을 넣음.</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-g">성장 모먼트</span><span>«따져 읽기»가 실험 결과를 미리 예측하는 근거가 됨.</span></li><li><span class="k k-c">변화점</span><span>안전 규칙이 인과·악용 질문까지 구체적으로 바뀜.</span></li></ul></div>
+</li>
+<li class="t-c">
+<div class="meta"><span class="date">11/6</span><span class="act">AI 유형 비교와 자동화 도구 설계</span><span class="tag">생활 정보 도구</span></div>
+<p>학교 도서관 책 추천 도구를 입력·처리·출력으로 설계하고, 등록되지 않은 번호 문제를 찾아 고침.</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-c">변화점</span><span>생활 정보 도구라는 주제를 도서관으로 넓힘.</span></li></ul></div>
+</li>
+<li class="t-d">
+<div class="meta"><span class="date">11/9</span><span class="act">짝 교차 테스트</span><span class="tag">태도 변화</span><span class="turn">전환점</span></div>
+<p>친구 조언대로 «규칙 공개 금지»를 넣고 고치기 전과 후의 응답을 비교. 친구의 급식 챗봇이 실제와 다른 메뉴를 알려 주는 것을 봄.</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-c">변화점</span><span>AI 활용이 어렵다는 생각이 바뀌었다고 스스로 씀.</span></li><li><span class="k k-g">성장 모먼트</span><span>남의 피드백으로 내 도구를 고치는 단계로 나아감.</span></li><li><span class="k k-n">눈여겨볼 점</span><span>정보가 없을 때보다 잘못된 정보가 있을 때가 더 위험하다고 씀.</span></li></ul></div>
+</li>
+<li class="t-c">
+<div class="meta"><span class="date">11/13</span><span class="act">웹앱 만들기</span><span class="tag">생활 정보 도구</span></div>
+<p>요리 초보를 위한 요리 추천 웹앱 기획(객관적 계량 단위, 불 세기와 온도, 익힘 사진).</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-c">변화점</span><span>사용자의 어려움부터 생각하는 설계로 바뀜.</span></li><li><span class="k k-n">눈여겨볼 점</span><span>실생활 프로젝트 주제의 출발.</span></li></ul></div>
+</li>
+</ol>
+</section>
+<section class="phase">
+<h3><b>실생활 프로젝트</b><span>11월 · 수행평가 ③</span></h3>
+<ol class="tl">
+<li class="t-b">
+<div class="meta"><span class="date">11/16~27</span><span class="act">저녁 메뉴 추천 챗봇</span><span class="tag">안전 설계</span><span class="turn">전환점</span></div>
+<p>처음 지시문에 음식 분류 기준의 정의까지 적음. 자료 보완, 지시문 수정, 모델 교체로 다섯 차례 개선. 요리 사진을 올리면 기록으로 남기는 기능까지 구현.</p>
+<div class="hl"><div class="hd">하이라이트</div><ul><li><span class="k k-g">성장 모먼트</span><span>도착점. 따져 읽기, 안전 설계, 생활 정보 도구 세 줄기가 한 결과물에 모임.</span></li><li><span class="k k-n">눈여겨볼 점</span><span>녹말 이쑤시개처럼 먹을 수는 있어도 안전성이 보장되지 않는 물건이 식재료로 등록되지 않도록 법 조문을 자료로 넣어 막음.</span></li><li><span class="k k-n">눈여겨볼 점</span><span>같은 말도 사람과 AI가 다르게 이해한다는 점을 발견.</span></li></ul></div>
+</li>
+</ol>
+</section>
+<h2>세 번의 수행평가에서 이어진 것</h2>
+<ol class="strand"><li>모호한 기준의 한계를 스스로 짚음</li><li>통과로 본 버전에서도 남은 결함을 찾아 고침</li><li>분류 기준을 정의까지 적음</li></ol>
+<p class="sum">→ 기준을 점점 구체적으로</p>
+<h2>다음에 해 볼 것</h2>
+<p>알레르기 정보를 반영하는 기능을 다음 연구로 계획함.</p>
+<footer>수업 활동지와 수행평가 기록에 적은 내용을 바탕으로 정리했습니다. 큰따옴표와 «» 안의 말은 활동지에 직접 쓴 표현입니다.</footer>
+</div>
+</body>
+</html>
